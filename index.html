@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Happy Birthday</title>
+<meta name="claude:search" content="A personal birthday greeting page for a close friend, with two photos in denim-stitched frames, a heartfelt note, and a small code snippet that runs and sets off confetti. Looks like a denim blue and burgundy greeting card.">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,800&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#EAF1FA;--ink:#14213D;--denim:#3F6FB5;--wine:#5B1A2A;--card:#fff;--stitch:#C9A66B;--soft:#d9e5f5;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0E1626;--ink:#EAF1FA;--denim:#7FA6E0;--wine:#E8A3B4;--card:#17233a;--soft:#1d2d4a}}
+:root[data-theme="dark"]{--bg:#0E1626;--ink:#EAF1FA;--denim:#7FA6E0;--wine:#E8A3B4;--card:#17233a;--soft:#1d2d4a}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.05rem/1.65 Figtree,system-ui,sans-serif}
+main{max-width:920px;margin:0 auto;padding:2rem 1.25rem 4rem}
+h1,h2{font-family:Fraunces,Georgia,serif;margin:0;line-height:1.02}
+h1{font-weight:800;font-size:clamp(3rem,13vw,7rem);letter-spacing:-.03em}
+h1 span{display:block;color:var(--denim)}
+h2{font-weight:500;font-size:clamp(1.6rem,5vw,2.4rem);margin-bottom:.6rem}
+.hero{display:grid;gap:2rem;align-items:center;padding:2rem 0 3rem}
+@media(min-width:760px){.hero{grid-template-columns:1.15fr .85fr}}
+.frame{position:relative;border-radius:46% 46% 1.2rem 1.2rem/34% 34% 1.2rem 1.2rem;padding:.7rem;background:var(--denim);max-width:380px;justify-self:center;transform:rotate(2deg)}
+.frame::after{content:"";position:absolute;inset:.3rem;border:2px dashed var(--stitch);border-radius:inherit;pointer-events:none}
+.frame img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;object-position:center 20%;border-radius:inherit}
+.lede{max-width:34ch;margin:1.2rem 0 0;font-size:1.2rem}
+.note{background:var(--card);border:2px dashed var(--stitch);border-radius:1rem;padding:1.6rem;margin:1rem 0 2rem}
+.note p{margin:.5rem 0;max-width:62ch}
+.wine{color:var(--wine);font-weight:600}
+.code{background:#14213D;color:#EAF1FA;border-radius:1rem;padding:1.2rem;font:.92rem/1.6 ui-monospace,Menlo,Consolas,monospace;overflow-x:auto;margin:0}
+.code .k{color:#8fb5ee}.code .s{color:#e8a3b4}.code .c{color:#8a9bb8}
+.run{margin-top:1rem;display:flex;gap:1rem;align-items:center;flex-wrap:wrap}
+button{font:600 1rem Figtree,sans-serif;background:var(--wine);color:#fff;border:0;border-radius:2rem;padding:.8rem 1.5rem;cursor:pointer}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) button{color:#14213D}}
+button:focus-visible{outline:3px solid var(--denim);outline-offset:3px}
+#out{font-family:ui-monospace,Menlo,Consolas,monospace;color:var(--denim);font-weight:600}
+.two{display:grid;gap:2rem;align-items:center;margin-top:3rem}
+@media(min-width:760px){.two{grid-template-columns:.8fr 1.2fr}}
+.two .frame{border-radius:1.2rem;transform:rotate(-2deg)}
+.two .frame img{aspect-ratio:4/5;object-position:center 25%}
+footer{margin-top:3rem;text-align:center;font-family:Fraunces,serif;font-size:1.3rem}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+@media(prefers-reduced-motion:reduce){canvas{display:none}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+<main>
+<section class="hero">
+<div>
+<h1>Happy <span>Birthday,</span><span id="who" style="color:var(--wine)"></span></h1>
+<p class="lede">Today belongs to you. I’m lucky to get to share it with you.</p>
+</div>
+<div class="frame"><img alt="Smiling in a denim jacket" src="photo1.jpg"></div>
+</section>
+
+<section class="note">
+<h2>You didn’t knock</h2>
+<p>You walked into my life without any warning, and I have never once wished you hadn’t. Somehow you became one of my closest people.</p>
+<p>And we share a birthday. <span class="wine">The universe clearly planned this.</span> Thank you for being kind, funny, and a very good friend.</p>
+</section>
+
+<pre class="code" aria-label="Birthday code"><span class="k">function</span> birthday(friend) {
+  <span class="k">const</span> surprise = friend.<span class="k">walkedInUnannounced</span>();
+  <span class="k">return</span> cherish(surprise) &amp;&amp; shareADay(me, friend);
+}
+
+<span class="c">// run it →</span>
+birthday(<span class="s">"you"</span>);</pre>
+<div class="run"><button id="go" type="button">Run it</button><span id="out" aria-live="polite"></span></div>
+
+<section class="two">
+<div class="frame"><img alt="Looking at the camera, hand on chest" src="photo2.jpg"></div>
+<div>
+<h2>May this year compile cleanly</h2>
+<p>No bugs you can’t fix, no deadlines that bite, and plenty of days that run exactly the way you hoped. Keep building, keep laughing, and keep being you.</p>
+<p class="wine">Happy birthday to us. 🎂</p>
+</div>
+</section>
+<footer>With love, from your friend who codes too</footer>
+</main>
+<script>
+var NAME="Bestie"; // change this to her name
+document.getElementById("who").textContent=NAME+".";
+var cv=document.getElementById("c"),cx=cv.getContext("2d"),bits=[];
+function size(){cv.width=innerWidth;cv.height=innerHeight}size();addEventListener("resize",size);
+function burst(){var cols=["#3F6FB5","#5B1A2A","#C9A66B","#7FA6E0","#E8A3B4"];
+for(var i=0;i<160;i++)bits.push({x:innerWidth/2,y:innerHeight*.6,vx:(Math.random()-.5)*14,vy:-Math.random()*14-4,r:Math.random()*6+3,c:cols[i%5],a:1});
+if(bits.length===160)tick()}
+function tick(){cx.clearRect(0,0,cv.width,cv.height);
+bits=bits.filter(function(b){b.vy+=.28;b.x+=b.vx;b.y+=b.vy;b.a-=.008;return b.a>0&&b.y<cv.height});
+bits.forEach(function(b){cx.globalAlpha=b.a;cx.fillStyle=b.c;cx.fillRect(b.x,b.y,b.r,b.r*.6)});
+if(bits.length)requestAnimationFrame(tick)}
+document.getElementById("go").onclick=function(){
+document.getElementById("out").textContent="true. Happy birthday, "+NAME+"! 🎉";
+if(!matchMedia("(prefers-reduced-motion:reduce)").matches)burst()};
+</script>
+</body>
+</html>
